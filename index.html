@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aqua Glass OS</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion principal">
+        <a class="brand" href="#mapa-dia" aria-label="Aqua Glass OS">
+          <img src="assets/aquaglass-logo.svg" alt="Aquaglass Whirlpool Systems">
+          <span>
+            <small>CONFIGURADOR INTERNO</small>
+            <strong>Sistema Operativo</strong>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="#mapa-dia" data-view="mapa-dia"><span class="icon">S</span>Mapa por dia</a>
+          <a class="nav-item" href="#organigrama" data-view="organigrama"><span class="icon">R</span>Roles editables</a>
+          <a class="nav-item" href="#mapa" data-view="mapa"><span class="icon">M</span>Mapa navegable</a>
+          <a class="nav-item" href="#procesos" data-view="procesos"><span class="icon">P</span>Procesos</a>
+          <a class="nav-item" href="#documentos" data-view="documentos"><span class="icon">Doc</span>Documentos</a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <b>Modo edicion</b>
+          <span>Los cambios se ven en la interfaz al instante.</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="top-title">
+            <p class="eyebrow">CONFIGURADOR INTERNO</p>
+            <h1>Codificador Maestro Aquaglass</h1>
+          </div>
+          <label class="global-search">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="Personas, roles, procesos, responsables o documentos">
+          </label>
+        </header>
+
+        <section id="organigrama" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">ROLES EDITABLES</p>
+              <h2>Personas y responsabilidades</h2>
+            </div>
+            <button class="primary-action" id="addPersonBtn">Agregar persona</button>
+          </div>
+          <div class="people-grid" id="peopleGrid"></div>
+        </section>
+
+        <section id="mapa" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MAPA EMPRESARIAL</p>
+              <h2>Navegar y editar como funciona Aquaglass</h2>
+            </div>
+            <div class="toolbar">
+              <button class="ghost-action" id="resetMapBtn">Ver todo</button>
+              <button class="ghost-action" id="fullscreenMapBtn" type="button">Pantalla completa</button>
+              <button class="primary-action" id="addNodeBtn">Agregar nodo</button>
+            </div>
+          </div>
+
+          <div class="map-workbench">
+            <div class="map-canvas" id="mapCanvas" aria-label="Mapa empresarial navegable">
+              <button class="map-fullscreen-exit" id="exitFullscreenMapBtn" type="button">Salir de pantalla completa</button>
+              <svg id="relationLines" aria-hidden="true"></svg>
+              <div class="map-lane" data-type="persona"><h3>Personas</h3></div>
+              <div class="map-lane" data-type="rol"><h3>Roles</h3></div>
+              <div class="map-lane" data-type="proceso"><h3>Procesos</h3></div>
+              <div class="map-lane" data-type="responsabilidad"><h3>Responsabilidades</h3></div>
+              <div class="map-lane" data-type="documento"><h3>Documentos</h3></div>
+            </div>
+
+            <aside class="editor-panel" id="editorPanel">
+              <p class="eyebrow">EDITOR</p>
+              <h3 id="editorTitle">Selecciona un nodo</h3>
+              <p class="editor-help">Al seleccionar una tarjeta vas a ver sus conexiones, editar el contenido y definir el siguiente paso.</p>
+              <form id="nodeForm" class="node-form">
+                <label>Tipo<select id="nodeType"><option value="persona">Persona</option><option value="rol">Rol</option><option value="proceso">Proceso</option><option value="responsabilidad">Responsabilidad</option><option value="documento">Documento</option></select></label>
+                <label>Nombre<input id="nodeLabel" type="text"></label>
+                <label>Descripcion<textarea id="nodeDescription" rows="3"></textarea></label>
+                <label>Responsable<input id="nodeOwner" type="text"></label>
+                <label>Siguiente paso<input id="nodeNext" type="text"></label>
+                <label>Conexiones<select id="nodeRelations" multiple size="7"></select></label>
+                <div class="form-actions">
+                  <button class="primary-action" type="submit">Guardar</button>
+                  <button class="danger-action" id="deleteNodeBtn" type="button">Eliminar</button>
+                </div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <section id="mapa-dia" class="view active">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">MAPA NAVEGABLE POR DIA</p>
+              <h2>Agenda semanal de 8 a 17</h2>
+            </div>
+            <div class="toolbar">
+              <label class="compact-select">Persona
+                <select id="dayOwnerFilter">
+                  <option value="">Todas las personas</option>
+                </select>
+              </label>
+              <button class="ghost-action" id="resetDayMapBtn" type="button">Ver todo</button>
+              <button class="ghost-action" id="fullscreenDayMapBtn" type="button">Pantalla completa</button>
+            </div>
+          </div>
+
+          <div class="day-map-shell">
+            <button class="map-fullscreen-exit" id="exitDayFullscreenBtn" type="button">Salir de pantalla completa</button>
+            <div class="day-map-summary">
+              <p class="eyebrow">LECTURA RAPIDA</p>
+              <h3 id="dayMapTitle">Semana operativa</h3>
+              <p id="dayMapDescription">Selecciona una persona para ver sus responsabilidades de la semana con horario asignado.</p>
+            </div>
+            <div class="day-map-grid" id="dayMapGrid"></div>
+          </div>
+        </section>
+
+        <section id="procesos" class="view">
+          <div class="section-head"><div><p class="eyebrow">PROCESOS</p><h2>Tablero operativo</h2></div></div>
+          <div class="kanban">
+            <article><p class="eyebrow">ENTRADA</p><h3>Carga y clasificacion</h3><p>Administracion carga el pedido e identifica si corresponde a Fabrica 1 o Fabrica 2.</p><span>Responsable: Administracion</span></article>
+            <article><p class="eyebrow">PRODUCCION</p><h3>Fabrica 1 / Fabrica 2</h3><p>Fabrica 1 produce platos de ducha. Fabrica 2 produce receptaculos y baneras.</p><span>Responsable: Operaciones</span></article>
+            <article><p class="eyebrow">LISTO</p><h3>Aviso a Administracion</h3><p>La fabrica comunica cuando el pedido esta listo para remitir, facturar y coordinar envio.</p><span>Responsable: Operaciones</span></article>
+            <article><p class="eyebrow">SALIDA</p><h3>Remito, factura y envio</h3><p>Administracion remite, factura y coordina el envio del producto terminado.</p><span>Responsable: Administracion</span></article>
+          </div>
+        </section>
+
+        <section id="documentos" class="view">
+          <div class="section-head"><div><p class="eyebrow">DOCUMENTOS</p><h2>Base operativa vinculada</h2></div></div>
+          <div class="doc-list">
+            <article><b>Manual operativo</b><span>Como funciona Aquaglass de punta a punta.</span><em>Vigente</em></article>
+            <article><b>Plantilla presupuesto</b><span>Formato comercial y codigo interno.</span><em>Pendiente</em></article>
+            <article><b>Orden de produccion</b><span>Instruccion fabricable que Operaciones interpreta.</span><em>Borrador</em></article>
+            <article><b>Matriz Fabrica 1 / Fabrica 2</b><span>Regla para derivar platos de ducha, receptaculos y baneras.</span><em>Borrador</em></article>
+            <article><b>Checklist calidad</b><span>Validacion final antes de entregar.</span><em>Vigente</em></article>
+            <article><b>Politica cobranzas</b><span>Reglas administrativas y responsables.</span><em>Vigente</em></article>
+            <article><b>Procedimiento de remitos</b><span>Emision y control documental de salida.</span><em>Borrador</em></article>
+            <article><b>Planilla de fletes</b><span>Agenda de retiro, entrega y disponibilidad.</span><em>Borrador</em></article>
+            <article><b>Calendario ARCA</b><span>Vencimientos y controles fiscales del Contador.</span><em>Pendiente</em></article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
